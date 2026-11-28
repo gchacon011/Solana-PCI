@@ -59,9 +59,6 @@ jobs:
             --version 4.2.0 --locked
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
-      - name: Install platform-tools v1.57
-        run: cargo build-sbf --tools-version v1.57 --install-only
-
       - name: Verify toolchain versions
         run: |
           rustc --version
