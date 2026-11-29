@@ -1,6 +1,7 @@
 import { Connection } from "@solana/web3.js";
 import { findDueJobs } from "./scheduler.js";
 import { fetchJobs } from "./rpc.js";
+import { executeJob } from "./executor.js";
 
 const RPC_URL = process.env.RPC_URL ?? "http://127.0.0.1:8899";
 
@@ -24,6 +25,13 @@ async function main(): Promise<void> {
       `Job ID: ${job.jobId} | ` +
       `Overdue: ${job.overdueBySeconds}s`,
     );
+
+    try {
+      const signature = await executeJob(connection, job.address);
+      console.log(`Execution confirmed: ${signature}`);
+    } catch (error: unknown) {
+      console.error(`Execution failed for ${job.address}:`, error);
+    }
   }
 }
 
