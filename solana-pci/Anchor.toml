@@ -13,7 +13,7 @@ solana_pci = "GRT9XiR764J2b6HygvgrmjEN7cJH9d8RRFKr1uJG4cLX"
 
 [provider]
 cluster = "localnet"
-wallet = "~/.config/solana/id.json"
+wallet = "/home/codespace/.config/solana/pci-localnet.json"
 
 [scripts]
 test = "cargo test"

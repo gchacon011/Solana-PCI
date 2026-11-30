@@ -1,0 +1,20 @@
+# Anchor / Solana build artifacts
+solana-pci/target/
+
+# Node / TypeScript app
+solana-pci/app/node_modules/
+solana-pci/app/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.blink.example
+
+# Solana keypairs and private keys
+*.keypair.json
+*-keypair.json
+id.json
+
+# Local Solana validator ledger
+/test-ledger/

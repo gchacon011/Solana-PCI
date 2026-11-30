@@ -23,3 +23,58 @@ pub struct Job {
     pub paused: bool,
     pub bump: u8,
 }
+
+/// A shop owned by one wallet. Prices are stored in the currency's minor unit
+/// (for example, cents for MXN); the program records sales but does not move
+/// funds.
+#[account]
+#[derive(InitSpace)]
+pub struct Store {
+    pub authority: Pubkey,
+    #[max_len(32)]
+    pub name: String,
+    #[max_len(3)]
+    pub currency: String,
+    pub product_count: u64,
+    pub sales_count: u64,
+    pub bump: u8,
+}
+
+#[account]
+#[derive(InitSpace)]
+pub struct Product {
+    pub store: Pubkey,
+    pub product_id: u64,
+    #[max_len(32)]
+    pub name: String,
+    pub price_minor: u64,
+    pub stock: u64,
+    pub active: bool,
+    pub bump: u8,
+}
+
+#[account]
+#[derive(InitSpace)]
+pub struct Customer {
+    pub store: Pubkey,
+    pub wallet: Pubkey,
+    #[max_len(32)]
+    pub display_name: String,
+    pub bump: u8,
+}
+
+/// Immutable sales receipt. The customer wallet is kept as a public key so
+/// the receipt remains readable if the customer's profile is later closed.
+#[account]
+#[derive(InitSpace)]
+pub struct Sale {
+    pub store: Pubkey,
+    pub product: Pubkey,
+    pub customer: Pubkey,
+    pub sale_id: u64,
+    pub quantity: u64,
+    pub unit_price_minor: u64,
+    pub total_minor: u64,
+    pub sold_at: i64,
+    pub bump: u8,
+}

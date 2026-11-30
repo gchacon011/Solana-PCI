@@ -12,4 +12,5 @@ test-ledger
 .env
 .env.*
 !.env.example
+!.env.blink.example
 security.json
