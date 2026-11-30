@@ -4,9 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "tsx src/scheduler.test.ts",
+    "test": "tsx src/scheduler.test.ts && tsx src/blink.test.ts",
     "dev": "tsx src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "blink:api": "tsx src/blink-server.ts",
+    "blink:ui": "vite --host 0.0.0.0",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.vite.json"
   },
   "keywords": [],
   "author": "",
@@ -20,7 +22,8 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
   },
   "allowScripts": {
     "esbuild@0.28.2": true
