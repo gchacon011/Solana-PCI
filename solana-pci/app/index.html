@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3b1b57" />
+    <title>Venta rápida · Solana PCI</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header><img src="/pos-icon.svg" alt="" /><div><p class="eyebrow">SOLANA PCI · PUNTO DE VENTA</p><h1>Venta rápida</h1></div></header>
+      <section class="card" aria-live="polite">
+        <p class="eyebrow">OFERTA PREPARADA POR EL COMERCIO</p>
+        <h2 id="product">Cargando oferta…</h2>
+        <p id="description" class="description">Consultando los datos vigentes del POS.</p>
+        <dl id="details" class="details" hidden></dl>
+        <p class="notice">Esta acción registra la venta y actualiza el inventario. No cobra al cliente. La wallet del comercio firma la instrucción y paga la comisión de red.</p>
+        <div class="actions"><button id="connect" class="secondary">Conectar wallet del comercio</button><button id="submit" disabled>Registrar venta</button></div>
+        <p id="wallet" class="wallet">No se requiere wallet para consultar la oferta.</p>
+        <p id="status" class="status" role="status"></p>
+        <a id="explorer" class="explorer" hidden target="_blank" rel="noreferrer">Ver transacción en Solana Explorer</a>
+      </section>
+      <footer>La transacción se muestra para revisión antes de firmarse. No repitas la operación mientras una confirmación esté pendiente.</footer>
+    </main>
+    <script type="module" src="/src/blink-client.ts"></script>
+  </body>
+</html>

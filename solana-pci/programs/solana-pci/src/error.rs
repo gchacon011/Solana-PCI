@@ -18,4 +18,22 @@ pub enum ErrorCode {
     TimestampOverflow,
     #[msg("The job execution counter overflowed")]
     ExecutionCounterOverflow,
+    #[msg("The name must contain between 1 and 32 UTF-8 bytes")]
+    InvalidName,
+    #[msg("Currency must be a three-letter uppercase code")]
+    InvalidCurrency,
+    #[msg("Price must be greater than zero")]
+    InvalidPrice,
+    #[msg("Quantity must be greater than zero")]
+    InvalidQuantity,
+    #[msg("There is not enough stock to complete this sale")]
+    InsufficientStock,
+    #[msg("This product is inactive")]
+    ProductInactive,
+    #[msg("POS arithmetic overflow")]
+    PosArithmeticOverflow,
+    #[msg("The store product counter overflowed")]
+    ProductCounterOverflow,
+    #[msg("The store sales counter overflowed")]
+    SalesCounterOverflow,
 }

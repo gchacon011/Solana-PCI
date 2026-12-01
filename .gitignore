@@ -9,6 +9,7 @@ solana-pci/app/dist/
 .env
 .env.*
 !.env.example
+!.env.blink.example
 
 # Solana keypairs and private keys
 *.keypair.json
