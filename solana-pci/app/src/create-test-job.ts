@@ -1,3 +1,4 @@
+import { getTestJobConfig } from "./job-config.js";
 import { readFileSync } from "node:fs";
 import {
   Connection,
@@ -9,24 +10,23 @@ import {
   sendAndConfirmTransaction,
 } from "@solana/web3.js";
 
-const RPC_URL = process.env.RPC_URL ?? "http://127.0.0.1:8899";
 
 const PROGRAM_ID = new PublicKey(
   "GRT9XiR764J2b6HygvgrmjEN7cJH9d8RRFKr1uJG4cLX",
 );
 
-const WALLET_PATH = "/home/codespace/.config/solana/pci-localnet.json";
 
 async function main(): Promise<void> {
+  const config = getTestJobConfig();
   const secretKey = Uint8Array.from(
-    JSON.parse(readFileSync(WALLET_PATH, "utf8")) as number[],
+    JSON.parse(readFileSync(config.walletPath, "utf8")) as number[],
   );
 
   const authority = Keypair.fromSecretKey(secretKey);
-  const connection = new Connection(RPC_URL, "confirmed");
+  const connection = new Connection(config.rpcUrl, "confirmed");
 
-  const jobId = 1n;
-  const intervalSeconds = 60n;
+  const jobId = config.jobId;
+  const intervalSeconds = config.intervalSeconds;
   const firstRunAt = BigInt(Math.floor(Date.now() / 1000)) + 10n;
 
   const jobIdBytes = Buffer.alloc(8);

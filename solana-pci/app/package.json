@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "tsx src/scheduler.test.ts",
+    "test": "tsx src/scheduler.test.ts && tsx src/job-config.test.ts",
+    "create-job": "tsx src/create-test-job.ts",
     "dev": "tsx src/index.ts",
     "typecheck": "tsc --noEmit"
   },

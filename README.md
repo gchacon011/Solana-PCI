@@ -157,3 +157,7 @@ This project is under development and has not been represented as audited or pro
 - **Worker:** The off-chain component that prepares, submits, and monitors transactions.
 - **Job PDA:** The planned program-derived account holding a job's authoritative state.
 - **Idempotency:** Ensuring repeated transaction attempts do not apply the same logical scheduled operation more than once.
+
+## Devnet validation runbook
+
+See [docs/devnet-validation.md](docs/devnet-validation.md) for the deployment and worker procedure. The end-to-end milestone remains pending until Devnet execution is confirmed.
